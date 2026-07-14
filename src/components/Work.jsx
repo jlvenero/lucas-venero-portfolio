@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { useTheme } from './ThemeContext';
 
-// Importações das imagens reais
+// Importações das imagens originais
 import recipeHub from '../assets/recipeHub.png';
 import DRrafa from '../assets/DRrafa.png';
 import OdontoPrime from '../assets/OdontoPrime.png';
+import presti from '../assets/presti.png';
+import FlorQuintal from '../assets/FlorQuintal.png';
+import dashTwi from '../assets/dashTwi.png';
 
 const projects = [
   {
@@ -52,9 +55,55 @@ const projects = [
       '> ✓ System operational'
     ]
   },
+  // NOVOS TRABALHOS ADICIONADOS
+  {
+    id: 4,
+    title: 'Legal Brilliance',
+    role: 'Front-End Dev',
+    tags: ['React', 'Tailwind', 'Landing Page'],
+    imageUrl: presti,
+    link: 'https://legal-brilliance-landing.vercel.app/',
+    qaLogs: [
+      '>_ audit_lighthouse_score.sh',
+      '> Auditing performance & SEO...',
+      '> Cumulative Layout Shift: 0.00',
+      '> Interactive: 0.8s',
+      '> ✓ Perfect 100/100 score'
+    ]
+  },
+  {
+    id: 5,
+    title: 'Flor de Quintal',
+    role: 'Front-End Dev',
+    tags: ['React', 'CSS', 'E-Commerce'],
+    imageUrl: FlorQuintal,
+    link: 'https://flor-de-quintal.vercel.app/',
+    qaLogs: [
+      '>_ audit_checkout_flow.sh',
+      '> Testing cart state persistence...',
+      '> Simulating payment gateway hooks...',
+      '> Cart local storage synced',
+      '> ✓ checkout_flow: SUCCESS'
+    ]
+  },
+  {
+    id: 6,
+    title: 'Twitch Dashboard',
+    role: 'Full-Stack Dev',
+    tags: ['React', 'Twitch API', 'Charts'],
+    imageUrl: dashTwi,
+    link: 'https://dash-twitch.vercel.app/',
+    qaLogs: [
+      '>_ test_stream_api_ingest.sh',
+      '> Fetching concurrent live stream statistics...',
+      '> Parsing JSON payload from twitch client...',
+      '> Chart rendering latency: 45ms',
+      '> ✓ Data ingestion: OPERATIONAL'
+    ]
+  }
 ];
 
-export default function Work() {
+export default function Work({ featuredOnly = true, onViewChange }) {
   const { isQaMode } = useTheme();
   
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -68,6 +117,9 @@ export default function Work() {
     });
   };
 
+  // Filtra os projetos se for apenas para mostrar os em destaque (primeiros 3)
+  const displayedProjects = featuredOnly ? projects.slice(0, 3) : projects;
+
   // ==========================================
   // QA / BREAK MODE
   // ==========================================
@@ -76,15 +128,15 @@ export default function Work() {
       <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 bg-[#0a0a0a] text-green-500 font-mono">
         <div className="mb-16 border-b border-green-900/50 pb-4 flex justify-between items-end">
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            {'<TestingSuite />'}
+            {featuredOnly ? '<TestingSuite.featured />' : '<TestingSuite.all />'}
           </h2>
-          <span className="text-xs text-green-700 border border-green-900 px-2 py-1 rounded-full">
+          <span className="text-xs text-green-700 border border-green-900 px-2 py-1 rounded-full animate-pulse">
             STATUS: OPERATIONAL
           </span>
         </div>
 
         <div className="flex flex-col border-b border-green-900/30">
-          {projects.map((project, index) => (
+          {displayedProjects.map((project, index) => (
             <a 
               key={project.id} 
               href={project.link} 
@@ -136,6 +188,25 @@ export default function Work() {
             </a>
           ))}
         </div>
+
+        {/* CONTROLES DE NAVEGAÇÃO DE PÁGINAS NO MODO QA */}
+        <div className="mt-12 flex justify-center">
+          {featuredOnly ? (
+            <button 
+              onClick={() => onViewChange('all-works')}
+              className="px-6 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-black transition-all font-bold rounded-lg flex items-center gap-2 text-sm shadow-[0_0_10px_rgba(34,197,94,0.1)]"
+            >
+              <span>&gt;</span> fetch_more_works()
+            </button>
+          ) : (
+            <button 
+              onClick={() => onViewChange('home')}
+              className="px-6 py-3 border border-green-900/50 text-gray-400 hover:text-green-500 hover:border-green-500 transition-all font-bold rounded-lg flex items-center gap-2 text-sm"
+            >
+              <span>&lt;</span> go_back_to_index()
+            </button>
+          )}
+        </div>
       </section>
     );
   }
@@ -147,12 +218,17 @@ export default function Work() {
     <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 relative">
       <div className="mb-16">
         <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-4">
-          Selected Work
+          {featuredOnly ? 'Selected Work' : 'All My Work'}
         </h2>
+        {!featuredOnly && (
+          <p className="text-gray-400 font-mono text-sm">
+            List of completed applications and front-end solutions.
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col border-b border-gray-200">
-        {projects.map((project, index) => (
+        {displayedProjects.map((project, index) => (
           <a 
             key={project.id} 
             href={project.link} 
@@ -173,7 +249,7 @@ export default function Work() {
               <img 
                 src={project.imageUrl} 
                 alt={`${project.title} Preview`} 
-                className="w-full h-auto object-cover opacity-80"
+                className="w-full h-auto object-cover opacity-85 rounded-xl shadow-lg"
               />
             </div>
 
@@ -199,6 +275,25 @@ export default function Work() {
             </div>
           </a>
         ))}
+      </div>
+
+      {/* CONTROLES DE NAVEGAÇÃO DE PÁGINAS NO MODO BUILD */}
+      <div className="mt-16 flex justify-center">
+        {featuredOnly ? (
+          <button 
+            onClick={() => onViewChange('all-works')}
+            className="px-8 py-4 border border-gray-900 text-gray-900 rounded-full hover:bg-gray-900 hover:text-white transition-all text-xs tracking-widest uppercase font-mono"
+          >
+            More Works →
+          </button>
+        ) : (
+          <button 
+            onClick={() => onViewChange('home')}
+            className="px-8 py-4 border border-gray-200 text-gray-500 rounded-full hover:bg-gray-50 hover:text-gray-900 transition-all text-xs tracking-widest uppercase font-mono"
+          >
+            ← Back to Home
+          </button>
+        )}
       </div>
     </section>
   );

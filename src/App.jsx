@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ThemeProvider, useTheme } from './components/ThemeContext';
 import { LanguageProvider } from './components/LanguageContext';
 import Navbar from './components/Navbar';
@@ -9,6 +9,13 @@ import Contact from './components/Contact';
 
 function AppLayout() {
   const { isQaMode } = useTheme();
+  // Estado para controlar qual tela está ativa
+  const [currentView, setCurrentView] = useState('home'); // 'home' ou 'all-works'
+
+  // Volta para o topo toda vez que a tela muda
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentView]);
 
   return (
     <div className={`min-h-screen relative flex flex-col scroll-smooth transition-colors duration-500 ${isQaMode ? 'bg-[#050505]' : 'bg-[#FAFAFA]'}`}>
@@ -33,11 +40,22 @@ function AppLayout() {
 
       {/* Conteúdo principal */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar />
-        <Hero />
-        <Work />
-        <About />
-        <Contact />
+        {/* Passamos o controle de navegação ao Navbar */}
+        <Navbar onViewChange={setCurrentView} currentView={currentView} />
+        
+        {currentView === 'home' ? (
+          <>
+            <Hero />
+            <Work featuredOnly={true} onViewChange={setCurrentView} />
+            <About />
+            <Contact />
+          </>
+        ) : (
+          <div className="pt-10">
+            {/* Seção Completa de Trabalhos */}
+            <Work featuredOnly={false} onViewChange={setCurrentView} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -46,7 +64,7 @@ function AppLayout() {
 function App() {
   return (
     <ThemeProvider>
-      <LanguageProvider> {/* Adicionado aqui */}
+      <LanguageProvider>
         <AppLayout />
       </LanguageProvider>
     </ThemeProvider>
