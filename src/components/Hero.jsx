@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTheme } from './ThemeContext';
+import { TypeAnimation } from 'react-type-animation';
 
 export default function Hero() {
   const { isQaMode } = useTheme();
+
+  const [hideCursor, setHideCursor] = useState(false);
 
   // Estado para armazenar as métricas dinâmicas
   const [metrics, setMetrics] = useState({
@@ -18,18 +21,14 @@ export default function Hero() {
 
     const interval = setInterval(() => {
       setMetrics({
-        // Oscila entre 58 e 62
         fps: Math.floor(Math.random() * (62 - 58 + 1)) + 58, 
-        // Oscila entre 360 e 375
         domNodes: Math.floor(Math.random() * (375 - 360 + 1)) + 360, 
-        // Oscila entre 12.8 e 14.5
         memory: (Math.random() * (14.5 - 12.8) + 12.8).toFixed(1), 
-        // Maior parte do tempo é 0, mas ocasionalmente dá um "pico" de 0.001
         layoutShift: Math.random() > 0.95 ? 0.001 : 0.000 
       });
-    }, 800); // Atualiza a cada 800ms
+    }, 800); 
 
-    return () => clearInterval(interval); // Limpa o intervalo ao sair do componente ou do modo QA
+    return () => clearInterval(interval); 
   }, [isQaMode]);
 
   if (isQaMode) {
@@ -42,7 +41,7 @@ export default function Hero() {
           <span>z-index: 0</span>
         </div>
 
-        {/* Elementos Flutuantes (Direita) - AGORA COM DADOS DINÂMICOS */}
+        {/* Elementos Flutuantes (Direita) */}
         <div className="hidden lg:flex flex-col gap-3 absolute right-10 top-10">
           {[
             { label: 'FPS', val: metrics.fps },
@@ -62,8 +61,18 @@ export default function Hero() {
           QA_MODE: ACTIVE
         </div>
 
-        <h1 className="text-6xl md:text-8xl text-white mb-4 tracking-tight flex items-center gap-4">
-          <span className="text-green-500">&gt;</span> Hi, I'm Lucas
+        {/* ANIMAÇÃO APLICADA AQUI NO MODO QA (MANTIDA IGUAL A SEU PEDIDO) */}
+        <h1 className="text-6xl md:text-8xl text-white mb-4 tracking-tight flex items-center justify-center gap-4 min-h-[72px] md:min-h-[96px]">
+          <span className="text-green-500">&gt;</span>
+          <TypeAnimation
+            sequence={[
+              "Hi, I'm Lucas",
+              1000,
+            ]}
+            wrapper="span"
+            cursor={true}
+            repeat={0}
+          />
         </h1>
         
         <h2 className="text-4xl md:text-5xl text-gray-400 mb-8 max-w-2xl leading-tight">
@@ -92,7 +101,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Scroll Indicator - AGORA COM O ANIMATE-BOUNCE */}
+        {/* Scroll Indicator */}
         <div className="flex flex-col items-center gap-4 text-green-800 text-xs animate-bounce">
           <span>SCROLL_DOWN()</span>
           <div className="h-10 w-px bg-green-900/50"></div>
@@ -107,21 +116,58 @@ export default function Hero() {
     );
   }
 
-  // LAYOUT BUILD / NORMAL (Mantém-se igual)
+  // LAYOUT BUILD / NORMAL
   return (
     <main className="flex-1 flex flex-col items-center justify-center text-center px-4 mt-20">
+      
+      {/* CSS NATIVO INJETADO PARA MATAR O CURSOR */}
+      {hideCursor && (
+        <style>{`.hide-type-cursor::after { display: none !important; }`}</style>
+      )}
+
       <p className="text-xs tracking-[0.3em] text-gray-400 uppercase mb-8 font-sans">
         Full-Stack Developer & QA Engineer
       </p>
-      <h1 className="text-7xl md:text-8xl font-serif text-black mb-4">
-        Hi, I'm Lucas
+      
+      {/* ANIMAÇÃO APLICADA AQUI NO MODO NORMAL */}
+      <h1 className="text-7xl md:text-8xl font-serif text-black mb-4 min-h-[72px] md:min-h-[96px]">
+        <TypeAnimation
+          sequence={[
+            "Hi, I'm Lucas",
+            800, // Mantém o cursor piscando por 800ms
+            () => setHideCursor(true), // Ativa a tag <style> acima
+          ]}
+          wrapper="span"
+          cursor={true}
+          className="hide-type-cursor" // Esta classe sofre o efeito do <style>
+          repeat={0}
+        />
       </h1>
-      <h2 className="text-4xl md:text-5xl font-serif text-gray-500 mb-8">
-        I engineer digital experiences
+      
+      {/* SUBFRASE ANIMADA COM min-h PARA EVITAR PULO DE LAYOUT */}
+      <h2 className="text-4xl md:text-5xl font-serif text-gray-500 mb-8 min-h-[80px] md:min-h-[60px] flex items-center justify-center">
+        <TypeAnimation
+          sequence={[
+            1500, // Espera o "Hi, I'm Lucas" terminar
+            'I engineer digital experiences.',
+            2000, // Pausa de 2 segundos
+            'Software Engineer focused on scalability.',
+            2000,
+            'Seeking challenges in the financial sector.',
+            2000,
+            'Building with React, Node.js & AWS.',
+            2000
+          ]}
+          wrapper="span"
+          cursor={true}
+          repeat={Infinity}
+        />
       </h2>
+
       <p className="max-w-lg text-gray-500 text-lg leading-relaxed mb-24 font-sans">
         Building elegant, scalable systems with 4 years of bridging development and quality assurance.
       </p>
+      
       <div className="flex flex-col items-center gap-4 animate-bounce">
         <span className="text-xs text-gray-400 uppercase tracking-widest font-sans">Explore</span>
         <div className="h-10 w-px bg-gray-300"></div>
