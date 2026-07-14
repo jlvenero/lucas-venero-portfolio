@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ThemeProvider, useTheme } from './components/ThemeContext';
-import { LanguageProvider } from './components/LanguageContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Work from './components/Work';
 import About from './components/About';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 function AppLayout() {
   const { isQaMode } = useTheme();
@@ -49,6 +50,7 @@ function AppLayout() {
             <Work featuredOnly={true} onViewChange={setCurrentView} />
             <About />
             <Contact />
+            <Footer />
           </>
         ) : (
           <div className="pt-10">
