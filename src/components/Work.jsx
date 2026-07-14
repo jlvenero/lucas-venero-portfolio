@@ -1,128 +1,136 @@
-import React from 'react';
-import { useTheme } from './ThemeContext'; // Importar o contexto
+import React, { useState } from 'react';
+import { useTheme } from './ThemeContext';
+
+// Importações das imagens reais
+import recipeHub from '../assets/recipeHub.png';
+import DRrafa from '../assets/DRrafa.png';
+import OdontoPrime from '../assets/OdontoPrime.png';
 
 const projects = [
-  // A sua lista de projetos mantém-se exatamente igual!
   {
     id: 1,
-    title: 'Twitch Dash',
-    description: 'Dashboard interativo para streamers da Twitch, com foco em métricas de engajamento e análise de dados em tempo real.',
-    tags: ['React', 'Node.js', 'API Integração', 'Tailwind'],
-    imageUrl: 'https://via.placeholder.com/600x350/1F2937/FFFFFF?text=Twitch+Dash+Preview',
-    link: 'https://dash-twitch.vercel.app/'
+    title: 'RecipeHub',
+    role: 'FULL-STACK DEV',
+    tags: ['React', 'Node.js', 'Integrado com IA'],
+    imageUrl: recipeHub,
+    link: 'https://receitashub.vercel.app/',
+    qaLogs: [
+      '>_ test_ai_integration.sh',
+      '> Running AI prompt assertions...',
+      '> Response time: 112ms (p99)',
+      '> DB Query optimized: 0.04s',
+      '> ✓ All assertions passed'
+    ]
   },
   {
     id: 2,
-    title: 'Receitas Hub',
-    description: 'Plataforma web para compartilhamento de receitas, permitindo busca filtrada e um sistema robusto de gerenciamento de conteúdo.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
-    imageUrl: 'https://via.placeholder.com/600x350/FCA5A5/FFFFFF?text=Receitas+Hub',
-    link: 'https://receitashub.vercel.app/'
+    title: 'Rafa-dentista',
+    role: 'Front-Dev',
+    tags: ['React', 'JS'],
+    imageUrl: DRrafa,
+    link: 'https://rafa-dentista.vercel.app/',
+    qaLogs: [
+      '>_ run_ui_tests.sh',
+      '> Checking responsive breakpoints...',
+      '> Simulating mobile interactions...',
+      '> Accessibility score: 100',
+      '> ✓ 0 errors detected'
+    ]
   },
   {
     id: 3,
-    title: 'Prime Smile',
-    description: 'Landing page moderna e otimizada para conversão, desenvolvida para uma clínica odontológica de alto padrão.',
-    tags: ['React', 'Tailwind CSS', 'Vite'],
-    imageUrl: 'https://via.placeholder.com/600x350/60A5FA/FFFFFF?text=Prime+Smile',
-    link: 'https://primesmile.vercel.app/'
+    title: 'Clinica OdontoPrime',
+    role: 'Front-Dev',
+    tags: ['React', 'JS'],
+    imageUrl: OdontoPrime,
+    link: 'https://primesmile.vercel.app/',
+    qaLogs: [
+      '>_ stress_test_booking.sh',
+      '> Running stress test...',
+      '> Simulating concurrent scheduling...',
+      '> Memory usage: stable at 64MB',
+      '> ✓ System operational'
+    ]
   },
-  {
-    id: 4,
-    title: 'Flor de Quintal',
-    description: 'Catálogo digital focado em plantas e botânica, com uma interface limpa, navegação fluida e foco na experiência do usuário.',
-    tags: ['React', 'JavaScript', 'CSS'],
-    imageUrl: 'https://via.placeholder.com/600x350/34D399/FFFFFF?text=Flor+de+Quintal',
-    link: 'https://flor-de-quintal.vercel.app/'
-  },
-  {
-    id: 5,
-    title: 'Rafa Dentista',
-    description: 'Site institucional focado em apresentar serviços odontológicos com clareza, utilizando design responsivo e acessível.',
-    tags: ['React', 'Tailwind CSS'],
-    imageUrl: 'https://via.placeholder.com/600x350/A78BFA/FFFFFF?text=Rafa+Dentista',
-    link: 'https://rafa-dentista.vercel.app/'
-  },
-  {
-    id: 6,
-    title: 'Legal Brilliance',
-    description: 'Página de aterrissagem desenvolvida para o setor jurídico, transmitindo autoridade e facilitando o contato de clientes.',
-    tags: ['React', 'TypeScript', 'Vite'],
-    imageUrl: 'https://via.placeholder.com/600x350/9CA3AF/FFFFFF?text=Legal+Brilliance',
-    link: 'https://legal-brilliance-landing.vercel.app/'
-  }
 ];
 
 export default function Work() {
   const { isQaMode } = useTheme();
+  
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePos({ 
+      x: e.clientX - rect.left, 
+      y: e.clientY - rect.top 
+    });
+  };
+
+  // ==========================================
+  // QA / BREAK MODE
+  // ==========================================
   if (isQaMode) {
-    // ==========================================
-    // LAYOUT QA / BREAK MODE
-    // ==========================================
     return (
-      <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 font-mono relative z-10">
-        
-        {/* Cabeçalho QA */}
-        <div className="mb-16">
-          <div className="text-green-800 text-xs mb-6">&lt;!-- SECTION: selected-work --&gt;</div>
-          <h2 className="text-4xl md:text-5xl text-white mb-6 tracking-tight">
-            <span className="text-green-500">&gt;</span> Selected_Work
+      <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 bg-[#0a0a0a] text-green-500 font-mono">
+        <div className="mb-16 border-b border-green-900/50 pb-4 flex justify-between items-end">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+            {'<TestingSuite />'}
           </h2>
-          <p className="text-gray-400 text-lg max-w-xl">
-            // Projects tested with 100% coverage. Zero critical bugs in production.
-          </p>
+          <span className="text-xs text-green-700 border border-green-900 px-2 py-1 rounded-full">
+            STATUS: OPERATIONAL
+          </span>
         </div>
 
-        {/* Grelha de Projetos QA */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="flex flex-col border-b border-green-900/30">
           {projects.map((project, index) => (
             <a 
               key={project.id} 
               href={project.link} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="group flex flex-col bg-transparent border border-dashed border-green-900/50 hover:bg-green-900/5 hover:border-green-700 transition-all duration-300 relative p-4"
+              className="group relative flex items-center justify-between py-10 border-t border-green-900/30 cursor-pointer overflow-hidden transition-colors"
             >
-              {/* Etiqueta PASSED */}
-              <div className="absolute -top-3 -right-3 z-20 bg-[#050505] border border-green-500 text-green-500 text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-[0_0_10px_rgba(34,197,94,0.2)]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                PASSED
-              </div>
-
-              {/* Imagem do Projeto (Com filtro Matrix/Escuro) */}
-              <div className="w-full h-64 sm:h-80 bg-[#0a0a0a] overflow-hidden relative border border-dashed border-green-900/40 mb-6 group-hover:border-green-700/50 transition-colors">
-                {/* Overlay verde para dar aquele aspeto de terminal antigo */}
-                <div className="absolute inset-0 bg-green-900/20 mix-blend-color z-10 pointer-events-none group-hover:bg-transparent transition-colors duration-500"></div>
-                <img 
-                  src={project.imageUrl} 
-                  alt={`Preview do projeto ${project.title}`}
-                  className="w-full h-full object-cover object-top opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-90 transition-all duration-500"
-                />
-              </div>
-
-              {/* Conteúdo do Card QA */}
-              <div className="flex flex-col flex-grow">
-                <div className="text-green-800 text-xs mb-3">
-                  &lt;ProjectCard id="proj-00{index + 1}" /&gt;
+              {/* === OVERLAY DO TERMINAL (Aparece no Hover) === */}
+              <div className="absolute inset-0 z-20 flex flex-col justify-center px-10 bg-[#0a0a0a]/95 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                {project.qaLogs.map((log, i) => (
+                  <div 
+                    key={i} 
+                    className="text-green-500 text-sm md:text-base mb-1 font-bold tracking-wide transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out"
+                    style={{ transitionDelay: `${i * 100}ms` }} 
+                  >
+                    {log}
+                  </div>
+                ))}
+                {/* Badge de PASSED */}
+                <div className="absolute top-1/2 right-10 -translate-y-1/2 border border-green-500 text-green-500 px-3 py-1 rounded-full text-xs flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-500">
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+                  PASSED
                 </div>
-                <h3 className="text-2xl text-white mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-gray-500 mb-6 flex-grow leading-relaxed text-sm">
-                  {project.description}
-                </p>
-                
-                {/* Etiquetas de Tecnologia QA */}
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map((tag, idx) => (
-                    <span 
-                      key={idx} 
-                      className="px-2 py-1 bg-green-900/10 border border-green-900/30 text-green-500 text-[10px] font-bold uppercase tracking-wider"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+              </div>
+
+              {/* === CONTEÚDO NORMAL DA LINHA QA === */}
+              <div className="relative z-10 flex w-full items-center justify-between transition-opacity duration-300 group-hover:opacity-10">
+                <div className="flex items-center gap-10">
+                  <span className="text-xs text-green-800">
+                    [{index + 1}]
+                  </span>
+                  <div>
+                    <h3 className="text-3xl font-bold text-gray-300 group-hover:text-green-500 transition-colors">
+                      {project.title}
+                    </h3>
+                    <div className="flex gap-4 mt-3 text-xs tracking-[0.1em] text-green-700">
+                      {project.tags.join(' // ')}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-12 text-xs tracking-widest text-green-600">
+                  <span>{project.role}</span>
+                  <span className="font-bold border-b border-green-600/0 group-hover:border-green-600 transition-colors">
+                    EXECUTE
+                  </span>
                 </div>
               </div>
             </a>
@@ -133,54 +141,61 @@ export default function Work() {
   }
 
   // ==========================================
-  // LAYOUT NORMAL / BUILD MODE (Mantém-se igual)
+  // NORMAL / BUILD MODE 
   // ==========================================
   return (
-    <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 border-t border-gray-100">
+    <section id="work" className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 relative">
       <div className="mb-16">
         <h2 className="text-4xl md:text-5xl font-serif text-gray-900 mb-4">
           Selected Work
         </h2>
-        <p className="text-gray-500 text-lg max-w-xl">
-          A curated selection of projects where clean architecture meets rigorous quality.
-        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {projects.map((project) => (
+      <div className="flex flex-col border-b border-gray-200">
+        {projects.map((project, index) => (
           <a 
             key={project.id} 
             href={project.link} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group flex flex-col bg-[#FAFAFA] border border-gray-100 rounded-3xl overflow-hidden hover:shadow-lg transition-all duration-300"
+            onMouseMove={handleMouseMove}
+            className="group relative flex items-center justify-between py-10 border-t border-gray-200 cursor-pointer overflow-hidden bg-white hover:bg-gray-50 transition-colors"
           >
-            <div className="w-full h-64 sm:h-80 bg-gray-200 overflow-hidden relative">
+            {/* IMAGEM FLUTUANTE */}
+            <div 
+              className="absolute pointer-events-none z-0 w-[450px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+              style={{ 
+                left: mousePos.x, 
+                top: mousePos.y,
+                transform: 'translate(-50%, -50%)'
+              }}
+            >
               <img 
                 src={project.imageUrl} 
-                alt={`Preview do projeto ${project.title}`}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                alt={`${project.title} Preview`} 
+                className="w-full h-auto object-cover opacity-80"
               />
             </div>
 
-            <div className="p-8 flex flex-col flex-grow">
-              <h3 className="text-2xl font-serif text-gray-900 mb-3">
-                {project.title}
-              </h3>
-              <p className="text-gray-500 mb-6 flex-grow leading-relaxed">
-                {project.description}
-              </p>
-              
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {project.tags.map((tag, index) => (
-                  <span 
-                    key={index} 
-                    className="px-3 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            <div className="relative z-10 flex items-center gap-10">
+              <span className="text-xs font-mono text-gray-400">
+                {(index + 1).toString().padStart(2, '0')}
+              </span>
+              <div>
+                <h3 className="text-5xl font-serif text-gray-900 italic transition-transform duration-300 group-hover:translate-x-4">
+                  {project.title}
+                </h3>
+                <div className="flex gap-4 mt-3 text-[10px] tracking-[0.2em] uppercase text-gray-500 font-mono transition-transform duration-300 group-hover:translate-x-4">
+                  {project.tags.join(' • ')}
+                </div>
               </div>
+            </div>
+
+            <div className="relative z-10 flex items-center gap-12 text-xs tracking-widest uppercase font-mono">
+              <span className="text-gray-400">{project.role}</span>
+              <span className="text-gray-600 font-bold flex items-center gap-2 group-hover:text-black transition-colors">
+                LIVE SITE ↗
+              </span>
             </div>
           </a>
         ))}
