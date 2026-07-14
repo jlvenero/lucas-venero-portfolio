@@ -1,14 +1,23 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext } from 'react';
 
-const LanguageContext = createContext();
+// Criação do contexto
+export const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('en'); // 'en' ou 'pt' por padrão
+  // Inicializa o estado lendo do localStorage (se existir) ou define 'en' como padrão
+  const [language, setLanguage] = useState(() => {
+    const savedLanguage = localStorage.getItem('portfolio_lang');
+    return savedLanguage || 'en';
+  });
 
-  const toggleLanguage = (lang) => {
-    if (lang === 'en' || lang === 'pt') {
-      setLanguage(lang);
-    }
+  // Efeito para salvar no localStorage sempre que o idioma mudar
+  useEffect(() => {
+    localStorage.setItem('portfolio_lang', language);
+  }, [language]);
+
+  // Função que alterna entre os idiomas
+  const toggleLanguage = () => {
+    setLanguage((prev) => (prev === 'en' ? 'pt' : 'en'));
   };
 
   return (
@@ -18,6 +27,5 @@ export function LanguageProvider({ children }) {
   );
 }
 
-export function useLanguage() {
-  return useContext(LanguageContext);
-}
+// Hook customizado para facilitar a importação nos componentes
+export const useLanguage = () => useContext(LanguageContext);

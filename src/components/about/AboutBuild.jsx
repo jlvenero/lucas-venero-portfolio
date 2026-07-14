@@ -1,8 +1,31 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { devStats, devSkills } from '../../data/aboutData';
+import { useLanguage } from '../../context/LanguageContext'; // 1. Importa o hook
 
 export default function AboutBuild() {
+  const { language } = useLanguage(); // 2. Consome o estado do idioma
+
+  // 3. Dicionário de traduções
+  const t = {
+    title: { 
+      en: 'About', 
+      pt: 'Sobre' 
+    },
+    p1: { 
+      en: "As a Software Engineer, I've built my foundation at the intersection of full-stack development and quality assurance — crafting systems with React, Node.js, and AWS that are as resilient as they are elegant.", 
+      pt: "Como Engenheiro de Software, construí minha base na interseção entre desenvolvimento full-stack e garantia de qualidade — criando sistemas com React, Node.js e AWS que são tão resilientes quanto elegantes." 
+    },
+    p2: { 
+      en: "I am actively seeking challenges in the financial sector, specializing in high-reliability environments where downtime isn't an option and every edge case matters.", 
+      pt: "Busco ativamente desafios no setor financeiro, especializando-me em ambientes de alta confiabilidade onde tempo de inatividade não é uma opção e cada detalhe importa." 
+    },
+    stack: { 
+      en: 'Development Stack', 
+      pt: 'Stack de Desenvolvimento' 
+    }
+  };
+
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 }
@@ -22,7 +45,7 @@ export default function AboutBuild() {
                     transition={{ duration: 0.6 }}
                     className="text-4xl md:text-5xl font-serif text-gray-900 mb-8"
                   >
-                    About
+                    {t.title[language]}
                   </motion.h2>
                   
                   <motion.p 
@@ -33,7 +56,7 @@ export default function AboutBuild() {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-gray-500 text-lg leading-relaxed mb-6"
                   >
-                    With 4 years of experience, I've built my career at the rare intersection of development and quality assurance — crafting systems that are as resilient as they are elegant.
+                    {t.p1[language]}
                   </motion.p>
                   
                   <motion.p 
@@ -44,10 +67,11 @@ export default function AboutBuild() {
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="text-gray-500 text-lg leading-relaxed mb-12"
                   >
-                    I specialize in high-reliability environments — enterprise platforms and financial technology — where downtime isn't an option and every edge case matters.
+                    {t.p2[language]}
                   </motion.p>
                   
                   <div className="flex gap-10">
+                    {/* Nota: Os labels dos stats vêm do aboutData.js */}
                     {devStats.map((stat, index) => (
                       <motion.div 
                         key={index}
@@ -79,7 +103,7 @@ export default function AboutBuild() {
                     className="flex items-center gap-3 mb-10 text-gray-900"
                   >
                     <span className="font-mono text-xl font-bold">&lt;/&gt;</span>
-                    <h3 className="text-xl font-serif font-medium">Development Stack</h3>
+                    <h3 className="text-xl font-serif font-medium">{t.stack[language]}</h3>
                   </motion.div>
                   
                   <div className="flex flex-col gap-6">
@@ -111,7 +135,7 @@ export default function AboutBuild() {
                             initial={{ width: 0 }}
                             whileInView={{ width: `${skill.percentage}%` }}
                             viewport={{ once: true }}
-                            transition={{ duration: 1, ease: "easeOut", delay: index * 0.1 }} // Animação de crescimento da barra
+                            transition={{ duration: 1, ease: "easeOut", delay: index * 0.1 }} 
                           ></motion.div>
                         </div>
                       </div>

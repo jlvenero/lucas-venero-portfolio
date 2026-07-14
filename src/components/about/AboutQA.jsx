@@ -1,8 +1,34 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { qaStats, qaSkills } from '../../data/aboutData';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function AboutQA() {
+  const { language } = useLanguage();
+
+  const t = {
+    title: { 
+      en: '> About_Me', 
+      pt: '> Sobre_Mim' 
+    },
+    p1: { 
+      en: '// Operating at the intersection of building and breaking software. I write the full-stack code, then I write the tests that try to destroy it.', 
+      pt: '// Operando na interseção entre construir e quebrar software. Eu escrevo o código full-stack, e então escrevo os testes que tentam destruí-lo.' 
+    },
+    p2: { 
+      en: '// Seeking to engineer high-reliability systems for the financial sector. Every deployment includes automated regression, load testing, and CI/CD pipelines.', 
+      pt: '// Buscando projetar sistemas de alta confiabilidade para o setor financeiro. Cada deploy inclui regressão automatizada, testes de carga e pipelines CI/CD.' 
+    },
+    tools: { 
+      en: 'QA & Testing Tools', 
+      pt: 'Ferramentas de QA & Testes' 
+    },
+    verified: { 
+      en: 'All skill assessments: VERIFIED', 
+      pt: 'Avaliações de habilidades: VERIFICADO' 
+    }
+  };
+
   const fadeUpVariant = {
     hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 }
@@ -24,7 +50,7 @@ export default function AboutQA() {
                     transition={{ duration: 0.6 }}
                     className="text-4xl md:text-5xl text-white mb-8 tracking-tight"
                   >
-                    <span className="text-green-500">&gt;</span> About_Me
+                    <span className="text-green-500">&gt;</span> {t.title[language].replace('> ', '')}
                   </motion.h2>
                   
                   <motion.p 
@@ -35,7 +61,7 @@ export default function AboutQA() {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-gray-400 text-base leading-relaxed mb-6"
                   >
-                    // With 4 years in the industry, I operate at the intersection of building and breaking software. I write the code, then I write the tests that try to destroy it.
+                    {t.p1[language]}
                   </motion.p>
                   
                   <motion.p 
@@ -46,7 +72,7 @@ export default function AboutQA() {
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="text-gray-400 text-base leading-relaxed mb-12"
                   >
-                    // Specializing in high-reliability systems for enterprise and fintech. Every deployment includes automated regression, load testing, and security scanning.
+                    {t.p2[language]}
                   </motion.p>
                   
                   {/* Estatísticas QA */}
@@ -82,7 +108,7 @@ export default function AboutQA() {
                     className="flex items-center gap-3 mb-10 text-white"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-green-500"><path d="M9 2v10.5L3 21h18l-6-8.5V2"></path><path d="M9 2h6"></path></svg>
-                    <h3 className="text-xl font-medium tracking-wide">QA & Testing Tools</h3>
+                    <h3 className="text-xl font-medium tracking-wide">{t.tools[language]}</h3>
                   </motion.div>
                   
                   <div className="flex flex-col gap-5">
@@ -114,7 +140,7 @@ export default function AboutQA() {
                             initial={{ width: 0 }}
                             whileInView={{ width: `${skill.percentage}%` }}
                             viewport={{ once: true }}
-                            transition={{ duration: 1, ease: "easeOut", delay: index * 0.1 }} // Animação de crescimento da barra
+                            transition={{ duration: 1, ease: "easeOut", delay: index * 0.1 }} 
                           ></motion.div>
                         </div>
                       </div>
@@ -131,7 +157,7 @@ export default function AboutQA() {
                     className="mt-8 border border-green-900/50 bg-[#050505] text-green-500 px-4 py-3 rounded text-xs flex items-center gap-2"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                    All skill assessments: VERIFIED
+                    {t.verified[language]}
                   </motion.div>
                 </div>
       
