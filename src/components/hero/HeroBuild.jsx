@@ -9,8 +9,8 @@ export default function HeroBuild() {
   // 3. Dicionário de traduções
   const t = {
     role: { 
-      en: 'Full-Stack Developer & QA Engineer', 
-      pt: 'Desenvolvedor Full-Stack & Engenheiro de QA' 
+      en: 'Software Engineer & QA', 
+      pt: 'Engenheiro de Software & QA' 
     },
     hi: { 
       en: "Hi, I'm Lucas", 
@@ -21,20 +21,16 @@ export default function HeroBuild() {
       pt: 'Eu desenvolvo experiências digitais.' 
     },
     seq2: { 
-      en: 'Software Engineer focused on scalability.', 
-      pt: 'Engenheiro de Software focado em escalabilidade.' 
+      en: 'A full-stack developer by profession, a bug hunter by obsession.', 
+      pt: 'Full-stack por profissão, caçador de bugs por obsessão.' 
     },
     seq3: { 
-      en: 'Seeking challenges in the financial sector.', 
-      pt: 'Buscando desafios no setor financeiro.' 
-    },
-    seq4: { 
-      en: 'Building with React, Node.js & AWS.', 
-      pt: 'Construindo com React, Node.js e AWS.' 
+      en: 'Programming things, breaking others, fixing everything.', 
+      pt: 'Programando coisas, quebrando outras, consertando tudo.' 
     },
     desc: { 
-      en: 'Building elegant, scalable systems with 4 years of bridging development and quality assurance.', 
-      pt: 'Construindo sistemas elegantes e escaláveis, unindo o desenvolvimento e a garantia de qualidade.' 
+      en: `I turn coffee into code and complex problems into simple solutions. I'm a developer focused on creating fast, clean applications that make sense to the user.`, 
+      pt: 'Transformo café em código e problemas complexos em soluções simples. Desenvolvedor focado em criar aplicações rápidas, limpas e que fazem sentido para o usuário.' 
     },
     explore: { 
       en: 'Explore', 
@@ -71,8 +67,7 @@ export default function HeroBuild() {
           sequence={[
             1500, t.seq1[language],
             2000, t.seq2[language],
-            2000, t.seq3[language],
-            2000, t.seq4[language], 2000
+            2000, t.seq3[language], 2000
           ]}
           wrapper="span" 
           cursor={true} 

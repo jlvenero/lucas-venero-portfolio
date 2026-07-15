@@ -15,8 +15,8 @@ export default function HeroQA() {
     engineer: { en: 'I engineer digital experiences', pt: 'Eu desenvolvo experiências digitais' },
     ensure: { en: '...and I ensure they are absolutely bulletproof.', pt: '...e garanto que sejam totalmente à prova de falhas.' },
     desc: { 
-      en: 'I build elegant, scalable systems — then rigorously stress-test them so users never see them break.', 
-      pt: 'Construo sistemas elegantes e escaláveis — e então os testo rigorosamente para que o usuário nunca os veja falhar.' 
+      en: 'I build robust websites and systems — then rigorously stress-test them so users never see them break.', 
+      pt: 'Construo sites e sistemas robustos — e então os testo rigorosamente para que o usuário nunca os veja falhar.' 
     },
     tests: { en: 'Tests Run', pt: 'Testes Executados' },
     bugs: { en: 'Bugs Found', pt: 'Bugs Encontrados' },

@@ -12,12 +12,12 @@ export default function AboutQA() {
       pt: '> Sobre_Mim' 
     },
     p1: { 
-      en: '// Operating at the intersection of building and breaking software. I write the full-stack code, then I write the tests that try to destroy it.', 
-      pt: '// Operando na interseção entre construir e quebrar software. Eu escrevo o código full-stack, e então escrevo os testes que tentam destruí-lo.' 
+      en: "// Bachelor's in Software Engineering (Católica). 4 years ensuring software quality before moving into full-stack — I use my QA background to catch problems before the client does.", 
+      pt: 'Bacharel em Engenharia de Software (Católica). 4 anos garantindo qualidade de software antes de migrar pro full-stack — eu uso minha experiência de QA pra encontrar problemas antes que o cliente encontre.' 
     },
     p2: { 
-      en: '// Seeking to engineer high-reliability systems for the financial sector. Every deployment includes automated regression, load testing, and CI/CD pipelines.', 
-      pt: '// Buscando projetar sistemas de alta confiabilidade para o setor financeiro. Cada deploy inclui regressão automatizada, testes de carga e pipelines CI/CD.' 
+      en: "// Now I build landing pages and systems designed to convert and hold up under real-world use. Every project goes through the same care I applied as a QA: constant testing, heavy-traffic simulation, and full verification before anything goes live.", 
+      pt: '// Hoje construo landing pages e sistemas pensados pra converter e pra aguentar o uso real. Todo projeto passa pelo mesmo cuidado que eu aplicava como QA: testes constantes, simulação de tráfego pesado e verificação completa antes de qualquer coisa ir ao ar.' 
     },
     tools: { 
       en: 'QA & Testing Tools', 

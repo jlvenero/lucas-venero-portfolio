@@ -8,11 +8,11 @@ export default function ContactBuild() {
   const t = {
     title: { 
       en: "Let's Talk", 
-      pt: "Vamos Conversar" 
+      pt: "Bora Conversar" 
     },
     desc: { 
-      en: "Interested in working together? I'm always open to discussing new projects and opportunities.", 
-      pt: "Interessado em trabalharmos juntos? Estou sempre aberto a discutir novos projetos e oportunidades." 
+      en: "From landing pages to full-scale systems, I enjoy turning ideas into products that work. Tell me about your project, and let's see how I can help.", 
+      pt: "De landing pages a sistemas completos, gosto de transformar ideias em produtos que funcionam. Me conta sobre o seu projeto e vamos ver como posso ajudar." 
     },
     labels: {
       name: { en: "Name", pt: "Nome" },
