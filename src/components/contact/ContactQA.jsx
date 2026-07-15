@@ -5,7 +5,7 @@ export default function ContactQA() {
   const { language } = useLanguage();
 
   // ATENÇÃO: Substitua pelo seu número (Ex: 5511999999999)
-  const WHATSAPP_NUMBER = "5511999999999"; 
+  const WHATSAPP_NUMBER = "5547992695255"; 
   const WHATSAPP_MESSAGE = encodeURIComponent("INIT_CONNECTION: Olá Lucas, gostaria de falar sobre um projeto.");
   const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
 
