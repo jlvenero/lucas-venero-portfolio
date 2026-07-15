@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import FooterBuild from './FooterBuild';
 import FooterQA from './FooterQA';

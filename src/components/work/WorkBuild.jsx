@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { projects } from '../../data/workData';
 import { useLanguage } from '../../context/LanguageContext'; // 1. Importamos o hook
 
@@ -65,6 +65,7 @@ export default function WorkBuild({ featuredOnly, onViewChange }) {
                 src={project.imageUrl} 
                 alt={`${project.title} Preview`} 
                 className="w-full h-auto object-cover opacity-85 rounded-xl shadow-lg"
+                loading="lazy"
               />
             </div>
 

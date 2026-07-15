@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Code, Bug, Menu, X } from 'lucide-react';
 import { navLinks } from '../../data/navData';
 import { useLanguage } from '../../context/LanguageContext';

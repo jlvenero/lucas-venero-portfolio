@@ -1,4 +1,3 @@
-import React from 'react';
 import { projects } from '../../data/workData';
 import { useLanguage } from '../../context/LanguageContext'; // 1. Importamos o hook
 

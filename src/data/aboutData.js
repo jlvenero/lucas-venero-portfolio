@@ -1,7 +1,25 @@
 export const devStats = [
-  { value: '4+', label: 'YEARS' },
-  { value: '30+', label: 'PROJECTS' },
-  { value: '99.9%', label: 'UPTIME' },
+  {
+    value: "4+",
+    label: { 
+      en: "YEARS", 
+      pt: "ANOS" 
+    }
+  },
+  {
+    value: "30+",
+    label: { 
+      en: "PROJECTS", 
+      pt: "PROJETOS" 
+    }
+  },
+  {
+    value: "99.9%",
+    label: { 
+      en: "UPTIME", 
+      pt: "UPTIME"
+    }
+  }
 ];
 
 export const devSkills = [
@@ -16,9 +34,27 @@ export const devSkills = [
 ];
 
 export const qaStats = [
-  { value: '4+', label: 'years_exp' },
-  { value: '30+', label: 'projects_shipped' },
-  { value: '99.9%', label: 'uptime_avg' },
+  { 
+    value: '4+', 
+    label: {
+      en: 'years_exp',
+      pt: 'anos_exp'
+    } 
+  },
+  { 
+    value: '30+', 
+    label: {
+      en: 'projects_shipped',
+      pt: 'projetos_entregues'
+    } 
+  },
+  { 
+    value: '99.9%', 
+    label: {
+      en: 'uptime_avg',
+      pt: 'uptime_medio'
+    } 
+  },
 ];
 
 export const qaSkills = [
