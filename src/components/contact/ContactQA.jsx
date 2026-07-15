@@ -11,8 +11,8 @@ export default function ContactQA() {
       pt: "> Contato" 
     },
     desc: { 
-      en: "// Open to collaboration on high-reliability systems. Send a message — response time < 24h.", 
-      pt: "// Aberto a colaboração em sistemas de alta confiabilidade. Envie uma mensagem — tempo de resposta < 24h." 
+      en: "Have a project in mind? Landing page, full system, or something in between — message me on WhatsApp and let's talk. Response time < 24h.", 
+      pt: "Tem um projeto em mente? Landing page, sistema completo ou algo no meio do caminho — me chama no WhatsApp e vamos conversar. Tempo de resposta < 24h." 
     },
     validation: {
       en: "Form Validation: Active",

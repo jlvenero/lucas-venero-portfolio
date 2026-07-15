@@ -13,12 +13,12 @@ export default function AboutBuild() {
       pt: 'Sobre' 
     },
     p1: { 
-      en: "As a Software Engineer, I've built my foundation at the intersection of full-stack development and quality assurance — crafting systems with React, Node.js, and AWS that are as resilient as they are elegant.", 
-      pt: "Como Engenheiro de Software, construí minha base na interseção entre desenvolvimento full-stack e garantia de qualidade — criando sistemas com React, Node.js e AWS que são tão resilientes quanto elegantes." 
+      en: "I’m Lucas, a landing page developer focused on results—not just on beautiful design. I have a bachelor’s degree in Software Engineering from Católica and spent four years working as a QA specialist, which has shaped my approach to work with a meticulous eye for detail, testing, and ensuring that everything works as it should—before any page goes live.", 
+      pt: "Sou Lucas, desenvolvedor de landing pages focado em resultado — não só em design bonito. Sou bacharel em Engenharia de Software pela Católica e passei 4 anos atuando como QA, o que trouxe pra minha forma de trabalhar um olhar rigoroso pra detalhes, testes e garantia de que tudo funciona como deveria — antes de qualquer página ir ao ar." 
     },
     p2: { 
-      en: "I am actively seeking challenges in the financial sector, specializing in high-reliability environments where downtime isn't an option and every edge case matters.", 
-      pt: "Busco ativamente desafios no setor financeiro, especializando-me em ambientes de alta confiabilidade onde tempo de inatividade não é uma opção e cada detalhe importa." 
+      en: "Today, I use that experience to create pages designed to turn visitors into customers: strategic structure, targeted copy, and conversion first and foremost. If your business needs an online presence that actually generates leads and sales, let’s talk.", 
+      pt: "Hoje aplico essa experiência pra criar páginas pensadas pra transformar visitante em cliente: estrutura estratégica, copy direcionada e conversão em primeiro lugar. Se seu negócio precisa de uma presença online que realmente gera contato e venda, vamos conversar." 
     },
     stack: { 
       en: 'Development Stack', 
