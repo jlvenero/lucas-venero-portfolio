@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Work from './components/Work';
-import About from './components/About';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import Navbar from './components/navbar';
+import Hero from './components/hero';
+import Work from './components/work';
+import About from './components/about';
+import Contact from './components/contact';
+import Footer from './components/footer';
 
 function AppLayout() {
   const { isQaMode } = useTheme();
