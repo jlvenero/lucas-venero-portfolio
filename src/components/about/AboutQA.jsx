@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { qaStats, qaSkills } from '../../data/aboutData';
 import { useLanguage } from '../../context/LanguageContext';
@@ -90,7 +89,7 @@ export default function AboutQA() {
                           {stat.value}
                         </div>
                         <div className="text-xs text-gray-500">
-                          {stat.label}
+                          {stat.label[language]}
                         </div>
                       </motion.div>
                     ))}

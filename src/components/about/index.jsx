@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import AboutBuild from './AboutBuild';
 import AboutQA from './AboutQA';

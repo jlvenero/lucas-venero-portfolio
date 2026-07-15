@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import WorkBuild from './WorkBuild';
 import WorkQA from './WorkQA';

@@ -51,7 +51,6 @@ export const projects = [
       '> ✓ System operational'
     ]
   },
-  // NOVOS TRABALHOS ADICIONADOS
   {
     id: 4,
     title: 'Legal Brilliance',

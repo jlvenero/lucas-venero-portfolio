@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { devStats, devSkills } from '../../data/aboutData';
 import { useLanguage } from '../../context/LanguageContext'; // 1. Importa o hook
@@ -85,7 +84,7 @@ export default function AboutBuild() {
                           {stat.value}
                         </div>
                         <div className="text-xs tracking-[0.2em] text-gray-400 uppercase">
-                          {stat.label}
+                          {stat.label[language]}
                         </div>
                       </motion.div>
                     ))}
